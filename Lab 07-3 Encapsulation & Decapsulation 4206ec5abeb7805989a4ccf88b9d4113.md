@@ -372,7 +372,8 @@ The first screenshot is Frame 1, the frame carrying the first 15-byte piece of t
 
 ## Frame 1 (73 bytes)
 
-![image.png](image.png)
+<img width="1660" height="719" alt="image" src="https://github.com/user-attachments/assets/9ff7b0aa-4f99-4d82-9ac4-da3e0c04ac5f" />
+
 
 After viewing the complete frame, expand the protocol details one at a time. This lets you see how the same data is wrapped by Ethernet, IP, and TCP headers.
 
@@ -380,23 +381,27 @@ Expand all one by one
 
 Layer 2
 
-![image.png](image%201.png)
+<img width="804" height="287" alt="image" src="https://github.com/user-attachments/assets/3b50a8f9-a06e-4ea7-a8e6-6e9041b6d6c4" />
 
-![image.png](image%202.png)
+<img width="1000" height="216" alt="image" src="https://github.com/user-attachments/assets/7e406337-f25d-4247-a954-5a22a5c721ee" />
+
 
 Layer 3
 
-![image.png](image%203.png)
+<img width="772" height="346" alt="image" src="https://github.com/user-attachments/assets/940fd244-fc46-4d13-9510-c7f06f5a4b4e" />
+
 
 Layer 4
 
-![image.png](image%204.png)
+<img width="1142" height="619" alt="image" src="https://github.com/user-attachments/assets/afcdd7dc-29f1-40ef-9262-c0bbe632a570" />
+
 
 The next screenshot is Frame 2. It carries the remaining 11 bytes, so its total size is 69 bytes—four bytes smaller than Frame 1 because its payload is shorter.
 
 ## Frame 2 (69 bytes)
 
-![image.png](image%205.png)
+<img width="1500" height="510" alt="image" src="https://github.com/user-attachments/assets/0c1c425d-16f1-474b-818f-6c39ebaa71d1" />
+
 
 The Frame 2 screenshot gives an overview of the second frame. The following screenshots zoom in on its individual layers so you can compare their fields with Frame 1.
 
@@ -406,19 +411,24 @@ The layer screenshots below show the packet details from the outside inward. Beg
 
 **L2: Ethernet Layer (Data Link Layer)**
 
-![image.png](image%206.png)
+<img width="840" height="290" alt="image" src="https://github.com/user-attachments/assets/ddb45f56-0ea7-470e-98e2-1230eb2187c9" />
 
-![image.png](image%207.png)
+
+<img width="998" height="218" alt="image" src="https://github.com/user-attachments/assets/c4076f8b-0eb8-4774-aa78-52f75ff80aba" />
+
 
 **L3: Internet Protocol Version 4 (Network Layer)**
 
-![image.png](image%208.png)
+<img width="883" height="340" alt="image" src="https://github.com/user-attachments/assets/f11d1d8d-02dd-496b-a651-89d4e1ef0742" />
+
 
 **L4: Transmission Control Protocol (Transport Layer)**
 
-![image.png](image%209.png)
+<img width="840" height="481" alt="image" src="https://github.com/user-attachments/assets/20b08607-b7b0-4a38-9090-87d9c6fdb1a7" />
 
-![image.png](image%2010.png)
+<img width="699" height="158" alt="image" src="https://github.com/user-attachments/assets/bc676400-3763-4595-b884-fd43ff3590bc" />
+
+
 
 After inspecting Ethernet, IP, and TCP, compare the payload bytes with the original message. The data is present even though Wireshark does not label it as a separate application protocol.
 
@@ -428,8 +438,9 @@ Wireshark did not detect a separate protocol for L7 (such as HTTP) in the middle
 
 **For frame 1**
 
-![image.png](image%2011.png)
+<img width="796" height="192" alt="image" src="https://github.com/user-attachments/assets/baa4fcbf-f978-4a9b-8bb9-bfeb98d5dd42" />
+
 
 **For frame 2**
 
-![image.png](image%2012.png)
+<img width="805" height="219" alt="image" src="https://github.com/user-attachments/assets/5acedc90-9d57-4421-926e-f1d9c4bf09e8" />
