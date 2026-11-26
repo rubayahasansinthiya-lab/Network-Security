@@ -1,8 +1,8 @@
 # Lab-06:DNS request and reply implement
 
-# **Lab Manual: Custom DNS Client and Server Communication**
+## **Lab Manual: Custom DNS Client and Server Communication**
 
-**Course:** Network Security / DNS Security
+**Course:** Network Security 
 
 **Reference:** DNS and Attacks (Slide Pages 46, 47, and 48)
 
@@ -57,21 +57,29 @@ ip addr
 
 *Verification:* From the Client VM, ping the Server VM to ensure connectivity: `ping -c 3 <Server-IP>`.
 
-![image.png](image.png)
+<img width="865" height="179" alt="image 3" src="https://github.com/user-attachments/assets/0d0f0233-ae3e-46c4-a736-abcb441115ba" />
+
+
+
 
 ---
 
-![image.png](image%201.png)
+<img width="874" height="158" alt="image 1" src="https://github.com/user-attachments/assets/6d4e01fb-c512-4c07-8127-2db6539b3863" />
+
+
 
 ip’s are same for both server and client 192.168.56.101/24 for enp0s8 . that’s why we changed the server ip to 192.168.56.102/24
 
-![image.png](image%202.png)
+<img width="868" height="262" alt="image 2" src="https://github.com/user-attachments/assets/70ee4e60-f2c9-468d-998e-34ecbabb6496" />
+
 
 for client
 
-![image.png](image%203.png)
+<img width="888" height="187" alt="image" src="https://github.com/user-attachments/assets/806af69f-02c5-4294-9d31-ed08af18ca51" />
 
-![image.png](image%204.png)
+
+<img width="857" height="171" alt="image 4" src="https://github.com/user-attachments/assets/d74d7d1f-279a-4ea0-bda4-d1091a6b5c9c" />
+
 
 ### **Step 2: Implement the DNS Server (Server VM)**
 
