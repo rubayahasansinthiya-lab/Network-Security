@@ -40,8 +40,11 @@ The project was built and deployed on a native Parrot OS environment. To overcom
 ## 4. Baseline Verification
 Before executing the attacks, the system's baseline was verified. The detection engine (`detector.py`) successfully loaded the trusted IP-to-MAC bindings. The DNSSEC validation script confirmed that the resolver is correctly authenticating responses using the AD flag and RRSIG.
 
-![Baseline Detector](images/baseline_dnssec.png)
-*(Image 2: Baseline Detector & DNSSEC Validation)*
+![Baseline Detector](images/baseline_bindings.png)
+*(Image 2a: Detector Trusted Bindings)*
+
+![DNSSEC Valid](images/baseline_dnssec.png)
+*(Image 2b: DNSSEC Validation - AD flag + RRSIG)*
 
 ![Dashboard Baseline](images/dashboard_green.png)
 *(Image 3: Dashboard Initial State - all nodes green)*
@@ -53,7 +56,10 @@ The attacker executed a bidirectional ARP poisoning attack using `arpspoof`. The
 *(Image 4: ARP Poisoning Execution)*
 
 ![ARP Detection](images/arp_detection.png)
-*(Image 5: Detector Logs & Dashboard Under Attack)*
+*(Image 5a: Detector Logs - ARP_SPOOF Alerts)*
+
+![ARP Dashboard](images/arp_dashboard_red.png)
+*(Image 5b: Dashboard Under Attack - Attacker node red)*
 
 ## 6. Packet Forensics Inspector
 The dashboard provides a detailed packet inspector showing the Expected (trusted) vs Observed (suspicious) MAC address. 
@@ -65,31 +71,31 @@ The dashboard provides a detailed packet inspector showing the Expected (trusted
 The attacker used `ettercap` to perform ARP poisoning and DNS spoofing simultaneously. When the victim queried `secure.lab.local`, the attacker intercepted the query and injected a forged DNS response pointing to a fake IP (`10.9.0.105`).
 
 ![DNS Spoofing](images/dns_spoof.png)
-*(Image 7: DNS Spoofing Execution & Victim Query)*
+*(Image 7a: Ettercap DNS Spoofing Execution)*
+
+![DNS Dig](images/dns_dig.png)
+*(Image 7b: Victim Query - Forged IP 10.9.0.105)*
 
 ## 8. DNSSEC Validation Defeating the Attack
 When the victim used the custom validation script to check the response, the forged reply failed validation because it lacked the Authenticated Data (AD) flag and RRSIG records.
 
-![DNSSEC Failed](images/dnssec_failed.png)
-*(Image 8: DNSSEC Failure & Alert Logs)*
+![DNSSEC Failed](images/dns_detection.png)
+*(Image 8: DNSSEC Failure & Alert Logs - DNS_SPOOF, DNS_NO_DNSSEC)*
 
 ## 9. Auto-Mitigation System (Auto-Heal)
 The dashboard provides a 1-click "Auto-Heal" button. Once clicked, the system broadcasts corrective Gratuitous ARP packets to restore the victim's ARP cache and uses `iptables` to quarantine the attacker's MAC address.
 
 ![Auto Heal Before](images/autoheal_before.png)
-*(Image 9a: Dashboard before clicking Auto-Heal)*
+*(Image 9a: Dashboard before clicking Auto-Heal - Red Node)*
 
 ![Auto Heal After](images/autoheal_after.png)
-*(Image 10: Post-Mitigation Dashboard - Attacker quarantined/gray)*
+*(Image 9b: Post-Mitigation Dashboard - Attacker quarantined/gray)*
 
 ## 10. Packet-Level Forensic Evidence
 The raw attack traffic was dumped into a `.pcap` file and analyzed using Wireshark. Wireshark independently detected the ARP cache poisoning, confirming the effectiveness of the attack.
 
 ![Wireshark ARP](images/wireshark_arp.png)
-*(Image 11: Wireshark Duplicate IP Detection)*
-
-![Wireshark DNS](images/wireshark_dns.png)
-*(Image 12: Wireshark DNS Spoofing Filter)*
+*(Image 10: Wireshark Duplicate IP Detection)*
 
 ## 11. Conclusion
 The project successfully demonstrated a complete attack-defense lifecycle. It proved that while Layer-2 and Layer-7 attacks are trivial to execute due to protocol design flaws, real-time heuristic detection combined with active mitigation (Auto-Heal) can effectively neutralize them. The integration of DNSSEC further proved that cryptographic validation is the ultimate defense against DNS spoofing.
