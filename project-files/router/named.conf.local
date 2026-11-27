@@ -1,0 +1,11 @@
+// Trust anchor = public KSK of lab.local (so the resolver can validate it)
+trust-anchors {
+    "lab.local." static-key 257 3 8 "AwEAAa2RMQnXuxpClC+vArKr+H8zxTMBNYHWOr5KFGi7DHwyfbscidBmD51BW8L82xo/+iN9kFBdVCpdKBznETyFmpQM2eMFMaGKKfRMuwABqBr7N+RXwr1Zc8tRESbuMqG81wA7H7fZ7S9UPqf57hyKxSBxZa7r1Wm4Mc3cRjKGl6iyvXCIWDTzrUhSkjPCIEyXyPSQLxq8jqPOIp4vUkeAz396SjS3STPP7FImpwjGYH00zeiv3mhqhEKIVvDJz4hgeyJi9kvDFoo7CwMOCEThYvAQekVpmhItcAh6E5ifkXtkz2QxuS/MbvaSRPfcjRINGXbLmGLGE2D8eJBW0kghwDZ45T+JNp9kzxzVLo4RS9WPKDfuUGsgn6pgsUsQgszN1r8cJGm9JGv50oT3Uuc5He7Q3jU9Ubb42QMy1u2M5NTQjM7Ub7+3cgNWzwRSnfFfu/nPoD5w4UlIBVqVDPMxHkM3XOcPIEgA3XpduVZ7kc2M0YzohGG2RcZ4hAuI9O7vthJHzOtMuoaTnytkJmD55Z1hOucYy0ZvX5fkZhaIOGcdZct5W9sfC3cl54zvWFdxRo7Muq5WfYxnkvT9QtJuA9C1fpDf1pCsYrHuevflqDbsbaUhWKVHghyjbtb/XSULZuMGVRmO72+1tNSijUyv9BD+mtE2M2u/hYP/VEo+86XP";
+};
+
+// Ask dns-auth (10.9.0.12) for lab.local, then VALIDATE the answer (sets AD flag)
+zone "lab.local" {
+    type forward;
+    forward only;
+    forwarders { 10.9.0.12; };
+};

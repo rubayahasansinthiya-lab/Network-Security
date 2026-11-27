@@ -1,0 +1,22 @@
+services:
+  dns-auth:
+    build:
+      context: ./auth
+      network: host
+  dns-router:
+    build:
+      context: ./router
+      network: host
+  victim:
+    build:
+      context: ./base
+      network: host
+  attacker:
+    build:
+      context: ./attacker
+      network: host
+    privileged: true
+  dashboard:
+    build:
+      context: ./dashboard
+      network: host

@@ -1,0 +1,6 @@
+# Lab-only ettercap dns_spoof plugin zone file.
+# Redirects secure.lab.local to the attacker container INSIDE the seedlan
+# docker network only (10.9.0.0/24). Do not point this at any real domain.
+
+secure.lab.local      A    10.9.0.105
+*.lab.local           A    10.9.0.105

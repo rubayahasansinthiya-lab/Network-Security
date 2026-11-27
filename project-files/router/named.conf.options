@@ -1,0 +1,11 @@
+// dns-router: DNSSEC-VALIDATING recursive resolver for the lab
+options {
+    directory "/var/cache/bind";
+    recursion yes;
+    allow-recursion { 10.9.0.0/24; };
+    allow-query { 10.9.0.0/24; };
+    listen-on { any; };
+    listen-on-v6 { none; };
+    dnssec-validation yes;
+    auth-nxdomain no;
+};

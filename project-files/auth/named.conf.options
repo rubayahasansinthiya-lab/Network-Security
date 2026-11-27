@@ -1,0 +1,9 @@
+// dns-auth: AUTHORITATIVE ONLY server for the DNSSEC-signed zone lab.local
+options {
+    directory "/var/cache/bind";
+    recursion no;
+    allow-query { any; };
+    listen-on { any; };
+    listen-on-v6 { none; };
+    dnssec-validation no;
+};

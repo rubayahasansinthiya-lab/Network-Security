@@ -1,0 +1,78 @@
+networks:
+  seedlan:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.9.0.0/24
+
+services:
+  dns-auth:                      # signed zone lab.local (authoritative only)
+    build: ./auth
+    container_name: dns-auth
+    hostname: dns-auth
+    networks:
+      seedlan:
+        ipv4_address: 10.9.0.12
+
+  dns-router:                    # DNSSEC-validating recursive resolver
+    build: ./router
+    container_name: dns-router
+    hostname: dns-router
+    networks:
+      seedlan:
+        ipv4_address: 10.9.0.11
+    depends_on:
+      - dns-auth
+
+  victim:                        # runs the detector automatically
+    build: ./base
+    container_name: victim
+    hostname: victim
+    networks:
+      seedlan:
+        ipv4_address: 10.9.0.5
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    environment:
+      - PYTHONUNBUFFERED=1
+      - AUTO_HEAL=${AUTO_HEAL:-0}
+    volumes:
+      - ./defense:/app/defense
+      - ./logs:/app/logs
+    command: ["python3", "/app/defense/detector.py", "--iface", "eth0"]
+    tty: true
+    stdin_open: true
+    depends_on:
+      - dns-router
+
+  attacker:                      # lab-only pentest tools (arpspoof / ettercap)
+    build: ./attacker
+    container_name: attacker
+    hostname: attacker
+    networks:
+      seedlan:
+        ipv4_address: 10.9.0.105
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    sysctls:
+      - net.ipv4.ip_forward=1
+    tty: true
+    stdin_open: true
+    depends_on:
+      - victim
+
+  dashboard:
+    build: ./dashboard
+    container_name: dashboard
+    hostname: dashboard
+    networks:
+      seedlan:
+        ipv4_address: 10.9.0.201
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./logs:/app/logs
+    depends_on:
+      - victim

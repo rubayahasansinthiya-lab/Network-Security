@@ -1,0 +1,6 @@
+logs/
+*.pcap
+*.jsonl
+*.csv
+__pycache__/
+*.pyc
