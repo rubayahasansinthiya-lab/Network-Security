@@ -40,10 +40,10 @@ The project was built and deployed on a native Parrot OS environment. To overcom
 ## 4. Baseline Verification
 Before executing the attacks, the system's baseline was verified. The detection engine (`detector.py`) successfully loaded the trusted IP-to-MAC bindings. The DNSSEC validation script confirmed that the resolver is correctly authenticating responses using the AD flag and RRSIG.
 
-![Baseline Detector](images/baseline_bindings.png)
+![Baseline Detector](images/baseline_dnssec1.png)
 *(Image 2a: Detector Trusted Bindings)*
 
-![DNSSEC Valid](images/baseline_dnssec.png)
+![DNSSEC Valid](images/baseline_dnssec2.png)
 *(Image 2b: DNSSEC Validation - AD flag + RRSIG)*
 
 ![Dashboard Baseline](images/dashboard_green.png)
@@ -52,13 +52,13 @@ Before executing the attacks, the system's baseline was verified. The detection 
 ## 5. ARP Spoofing Attack & Detection
 The attacker executed a bidirectional ARP poisoning attack using `arpspoof`. The Scapy detection engine immediately flagged the unsolicited ARP replies by comparing the observed MAC address with the trusted baseline. The dashboard dynamically updated, turning the Attacker node Red.
 
-![ARP Attack](images/arp_attack.png)
+![ARP Attack](images/arp_attack1.png)
 *(Image 4: ARP Poisoning Execution)*
 
 ![ARP Detection](images/arp_detection.png)
 *(Image 5a: Detector Logs - ARP_SPOOF Alerts)*
 
-![ARP Dashboard](images/arp_dashboard_red.png)
+![ARP Dashboard](images/arp_attack2.png)
 *(Image 5b: Dashboard Under Attack - Attacker node red)*
 
 ## 6. Packet Forensics Inspector
@@ -70,16 +70,16 @@ The dashboard provides a detailed packet inspector showing the Expected (trusted
 ## 7. DNS Spoofing Demonstration
 The attacker used `ettercap` to perform ARP poisoning and DNS spoofing simultaneously. When the victim queried `secure.lab.local`, the attacker intercepted the query and injected a forged DNS response pointing to a fake IP (`10.9.0.105`).
 
-![DNS Spoofing](images/dns_spoof.png)
+![DNS Spoofing](images/dns_spoof1.png)
 *(Image 7a: Ettercap DNS Spoofing Execution)*
 
-![DNS Dig](images/dns_dig.png)
+![DNS Dig](images/dns_spoof2.png)
 *(Image 7b: Victim Query - Forged IP 10.9.0.105)*
 
 ## 8. DNSSEC Validation Defeating the Attack
 When the victim used the custom validation script to check the response, the forged reply failed validation because it lacked the Authenticated Data (AD) flag and RRSIG records.
 
-![DNSSEC Failed](images/dns_detection.png)
+![DNSSEC Failed](images/dnssec_failed.png)
 *(Image 8: DNSSEC Failure & Alert Logs - DNS_SPOOF, DNS_NO_DNSSEC)*
 
 ## 9. Auto-Mitigation System (Auto-Heal)
