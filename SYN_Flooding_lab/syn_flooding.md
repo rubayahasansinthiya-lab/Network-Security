@@ -10,45 +10,44 @@
 
 ## Checking Max Capacity
 
-![Checking max capacity](images/image1.png)
+![Checking max capacity](image1.png)
 
 ## Writing the Script with Python Scapy
 
-![SYN flooding script](images/image2.png)
+![SYN flooding script](image2.png)
 
 ## Launching the Attack
 
-![Launching the attack](images/image3.png)
+![Launching the attack](image3.png)
 
 ## Observing on Victim Device
 
-![Observing on victim device](images/image4.png)
+![Observing on victim device](image4.png)
 
 ## View Network Statistics on Victim: Indicating Attack Failed
 
-![Network statistics on victim](images/image5.png)
+![Network statistics on victim](image5.png)
 
 ## Verify Failed Attack
 
-![Verify failed attack](images/image6.png)
+![Verify failed attack](image6.png)
 
 ## Failure Cause Finding
 
-![Failure cause finding](images/image7.png)
+![Failure cause finding](image7.png)
 
 Attack failed confirmed, due to TCP cookies being enabled.
 
 ## Disabling TCP Cookies and Trying Again
 
-![Disabling TCP cookies](images/image8.png)
+![Disabling TCP cookies](image8.png)
 
-![Retrying the attack](images/image9.png)
+![Retrying the attack](image9.png)
 
 Attack failed again even after disabling the TCP cookies.
 
-![Attack still failing](images/image10.png)
+![Attack still failing](image10.png)
 
 ## Conclusion
 
 Probable cause of failure is the modern operating system and the lack of flooding speed of Python Scapy.
-
