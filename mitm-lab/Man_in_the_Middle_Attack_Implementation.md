@@ -14,27 +14,27 @@ On Victim 1, the IP address and MAC address of the network interface (enp0s8) we
 
 Running "ip addr show enp0s8" confirmed Victim 1's IP address and MAC address, as shown below.
 
-![Victim 1 IP and MAC check](images/image1.png)
+![Victim 1 IP and MAC check](image1.png)
 
 ### 2.2 Victim 2
 
 The same check was repeated on Victim 2: the IP address and MAC address of its enp0s8 interface were verified, again adjusting the IP if required so that all three machines were reachable on the same subnet.
 
-![Victim 2 IP and MAC check](images/image2.png)
+![Victim 2 IP and MAC check](image2.png)
 
 ### 2.3 Attacker Machine
 
 On the attacker machine, the interface IP was first set so that it belonged to the same subnet as the two victims:
 
-![Setting attacker IP](images/image3.png)
+![Setting attacker IP](image3.png)
 
 The IP configuration was then verified with "ip addr show enp0s8":
 
-![Verifying attacker IP](images/image4.png)
+![Verifying attacker IP](image4.png)
 
 IP forwarding was deliberately switched off on the attacker machine (net.ipv4.ip_forward = 0). This is an important part of the attack: with forwarding disabled at the kernel level, packets are not passed through transparently. Instead, every packet is forced up into the attacker's own Python script, which decides, modifies and re-sends it manually. This is what allows the content of the traffic to be changed before it reaches its real destination.
 
-![IP forwarding disabled](images/image5.png)
+![IP forwarding disabled](image5.png)
 
 ## 3. Implementation
 
@@ -64,31 +64,31 @@ With both scripts ready, the attack was carried out in the following order:
 
 On Victim 2, a UDP listener was started with netcat so that any message sent by Victim 1 could be observed as it arrives:
 
-![Netcat listener on Victim 2](images/image6.png)
+![Netcat listener on Victim 2](image6.png)
 
 ### 4.2 Start the MITM Forwarder on the Attacker Machine
 
 The mitm.py script was launched on the attacker machine, which began sniffing on enp0s8 and printed a confirmation that it was running and ready to intercept traffic:
 
-![Starting mitm.py](images/image7.png)
+![Starting mitm.py](image7.png)
 
 ### 4.3 Perform the ARP Poisoning
 
 In a second terminal on the attacker machine, the arpPoisonReply.py script was executed. It sent the spoofed ARP reply to Victim 1, as confirmed by the "Sending Spoofed ARP Reply to Victim 1..." and "Sent 1 packets." messages:
 
-![Running arpPoisonReply.py](images/image8.png)
+![Running arpPoisonReply.py](image8.png)
 
 ### 4.4 Send a Test Message from Victim 1
 
 From Victim 1, a UDP packet containing the plain text "welcome" was sent to Victim 2 on port 9090:
 
-![Sending test message from Victim 1](images/image9.png)
+![Sending test message from Victim 1](image9.png)
 
 ### 4.5 Result on Victim 2
 
 Because Victim 1's ARP cache had been poisoned, the packet was transparently routed through the attacker. mitm.py intercepted it, replaced the word "welcome" with "HACKEDD" in the payload, recalculated the checksums, and forwarded the modified packet on to Victim 2. Instead of the original message, Victim 2's netcat listener displayed the altered word "HACKEDD":
 
-![HACKEDD result on Victim 2](images/image10.png)
+![HACKEDD result on Victim 2](image10.png)
 
 ## 5. Conclusion
 
